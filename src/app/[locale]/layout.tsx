@@ -11,6 +11,7 @@ import { MobileActionBar } from '@/components/site/MobileActionBar'
 import { MobileNav } from '@/components/site/MobileNav'
 import { PageShell } from '@/components/site/PageShell'
 import { PageTranslationsProvider } from '@/components/site/PageTranslations'
+import { HtmlJsClass } from '@/components/site/HtmlJsClass'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { fontVariables } from '@/config/fonts'
@@ -34,8 +35,6 @@ export function generateMetadata(): Metadata {
   const { NEXT_PUBLIC_SITE_URL } = readPublicEnv('NEXT_PUBLIC_SITE_URL')
   return { metadataBase: new URL(NEXT_PUBLIC_SITE_URL) }
 }
-
-const HTML_JS_SCRIPT = 'document.documentElement.classList.add("js")'
 
 // `cover` makes `env(safe-area-inset-*)` non-zero on notched phones (mobile action bar).
 export const viewport: Viewport = { viewportFit: 'cover' }
@@ -70,16 +69,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
 
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
-      <head>
-        {/* `html.js` gates progressive enhancement CSS before first paint. CSP hash in PROGRESS. */}
-        <script dangerouslySetInnerHTML={{ __html: HTML_JS_SCRIPT }} />
-      </head>
       <body
         className={cn(
           barActions.length > 0 &&
             'pb-[calc(var(--action-bar-h)+env(safe-area-inset-bottom))] md:pb-0',
         )}
       >
+        <HtmlJsClass />
         {/* Client components get only the namespaces they use. */}
         <NextIntlClientProvider
           messages={{
