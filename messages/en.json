@@ -120,8 +120,12 @@
     "all": "All",
     "children": "For children",
     "adults": "For adults",
-    "faqHeading": "Frequently asked questions",
-    "relatedHeading": "More services"
+    "relatedHeading": "More *services*",
+    "allServices": "All services",
+    "tocHeading": "On this page",
+    "readingTime": "{minutes} min read",
+    "askTitle": "Have a question?",
+    "askText": "Give us a call – we'll walk you through it and find a time that suits you."
   },
   "BookingCta": {
     "heading": "Book an appointment",

@@ -120,8 +120,12 @@
     "all": "Всички",
     "children": "За деца",
     "adults": "За възрастни",
-    "faqHeading": "Често задавани въпроси",
-    "relatedHeading": "Още услуги"
+    "relatedHeading": "Още *услуги*",
+    "allServices": "Всички услуги",
+    "tocHeading": "В тази страница",
+    "readingTime": "{minutes} мин четене",
+    "askTitle": "Имате въпрос?",
+    "askText": "Обадете се – ще ви разкажем как протича всичко и ще намерим удобен час."
   },
   "BookingCta": {
     "heading": "Запишете час",

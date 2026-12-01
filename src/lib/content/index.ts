@@ -82,6 +82,8 @@ export type * from './types'
 export { RichText } from './rich-text'
 
 export { withoutStega } from './stega'
+export { outlineRichText } from './outline'
+export type { OutlineChapter, OutlinePiece, RichTextOutline } from './outline'
 
 const i18nParams = (locale: Locale) => ({ locale, fallback: defaultLocale })
 
