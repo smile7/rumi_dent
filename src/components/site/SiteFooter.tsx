@@ -7,7 +7,7 @@ import type { Locale } from '@/config/i18n'
 import { Link } from '@/i18n/navigation'
 import type { Navigation, SiteSettings } from '@/lib/content'
 import { formatPhone } from '@/lib/i18n/format'
-import { addressLines, hoursRows } from '@/lib/site/footer'
+import { addressLines } from '@/lib/site/footer'
 
 import { NavLink } from './NavLink'
 import { SiteLogo } from './SiteLogo'
@@ -22,22 +22,9 @@ export type SiteFooterProps = {
 }
 
 /** NAP, hours, footer navigation, socials and the provider information (LEGAL-GDPR §8). */
-export async function SiteFooter({ locale, settings, columns }: SiteFooterProps) {
+export async function SiteFooter({ settings, columns }: SiteFooterProps) {
   const t = await getTranslations('Footer')
   const { legal } = settings
-  const hours = hoursRows(locale, settings.openingHours)
-  const registeredAddress = legal.registeredAddress
-    ? addressLines(legal.registeredAddress).join(', ')
-    : ''
-  const provider = [
-    legal.legalName,
-    legal.uic && t('uic', { uic: legal.uic }),
-    legal.vatNumber && t('vat', { vat: legal.vatNumber }),
-    registeredAddress && t('registeredAddress', { address: registeredAddress }),
-    legal.professionalBody && t('professionalBody', { name: legal.professionalBody }),
-    legal.registration,
-    legal.supervisoryAuthority && t('supervisoryAuthority', { name: legal.supervisoryAuthority }),
-  ].filter(Boolean)
 
   return (
     <footer className="relative overflow-hidden bg-neutral-100 text-fg">

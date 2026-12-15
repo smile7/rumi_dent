@@ -1,46 +1,21 @@
-import { getTranslations } from 'next-intl/server'
-
 import { Mascot } from '@/components/brand/Mascot'
 import { RotatingSeal } from '@/components/brand/RotatingSeal'
 import { ContentIcon } from '@/components/primitives/ContentIcon'
 import { ContentImage } from '@/components/primitives/ContentImage'
 import { emphasize } from '@/components/primitives/Emphasis'
 import { Heading } from '@/components/primitives/Heading'
-import type { Locale } from '@/config/i18n'
 import type { HeroSection as HeroModel } from '@/lib/content'
-import { hoursRows } from '@/lib/site/footer'
 
 import { SectionCtas } from './SectionCtas'
 import { SectionShell, sectionTitleId } from './SectionShell'
 import { sectionHeadingLevel } from './helpers'
-import type { SectionComponentProps, SectionSiteContext } from './types'
-
-/** Opening hours, compact: one line per group of days. */
-async function HoursNote({ site, locale }: { site: SectionSiteContext; locale: Locale }) {
-  const t = await getTranslations('Sections')
-  const rows = hoursRows(locale, site.openingHours).filter((row) => row.time)
-  if (rows.length === 0) return null
-  return (
-    <div className="hidden items-start gap-4 border-t border-border pt-6 text-step--1 sm:flex">
-      <span className="eyebrow mt-0.5 shrink-0">{t('hoursLabel')}</span>
-      <dl className="grid gap-1">
-        {rows.map((row) => (
-          <div key={row.days} className="flex flex-wrap gap-x-3">
-            <dt className="font-semibold">{row.days}</dt>
-            <dd className="text-fg-muted tabular-nums">{row.time}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  )
-}
+import type { SectionComponentProps } from './types'
 
 export async function HeroSection({
   section: raw,
   index,
   sections,
   site,
-  locale,
   imagePriority,
 }: SectionComponentProps) {
   const section = raw as HeroModel
@@ -54,7 +29,6 @@ export async function HeroSection({
 
   // Awaited here (not `<Async />` in JSX) so the hero also renders in plain React tests.
   const ctas = await SectionCtas({ ctas: section.ctas, site })
-  const hours = await HoursNote({ site, locale })
 
   const copy = (
     <div className="relative z-10 flex flex-col gap-6 sm:gap-8">
