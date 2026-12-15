@@ -21,4 +21,11 @@
   "observability": {
     "enabled": true,
   },
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "rumident.com",
+      "custom_domain": true
+    }
+  ],
 }
