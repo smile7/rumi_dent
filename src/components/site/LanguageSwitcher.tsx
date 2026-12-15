@@ -1,13 +1,17 @@
 'use client'
 
+import { ChevronDownIcon } from 'lucide-react'
 import { useParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 
+import { Button } from '@/components/ui/button'
+import { Menu, MenuLinkItem, MenuList, MenuPopup, MenuTrigger } from '@/components/ui/menu'
 import { localeMeta, locales } from '@/config/i18n'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Href, PageTranslations } from '@/lib/i18n/translations'
 import { cn } from '@/lib/utils'
 
+import { LocaleFlag } from './LocaleFlag'
 import { usePageTranslations } from './PageTranslations'
 
 export type LanguageSwitcherProps = {
@@ -32,42 +36,58 @@ export function LanguageSwitcher({
   const pageFallback = translations ? fallback : (page?.fallback ?? fallback)
   const route = currentRoute(pathname, params)
   const cmsParent = cmsParents[pathname]
+  const current = localeMeta[currentLocale]
 
   return (
     <nav aria-label={t('label')} className={className}>
-      <ul className="flex items-center gap-1">
-        {locales.map((locale) => {
-          const isCurrent = locale === currentLocale
-          let translated: Href | undefined
-          if (pageTranslations) translated = pageTranslations[locale]
-          // CMS slugs differ per locale; until the page's translations arrive (hydration), link
-          // other locales to the parent page rather than to a slug that may not exist there.
-          else if (cmsParent && !isCurrent) translated = cmsParent
-          else translated = route
-          return (
-            <li key={locale}>
-              <Link
-                href={translated ?? pageFallback}
-                locale={locale}
-                hrefLang={localeMeta[locale].hreflang}
-                lang={localeMeta[locale].hreflang}
-                aria-current={isCurrent ? 'true' : undefined}
-                className={cn(
-                  'inline-flex min-h-11 items-center rounded-button px-3 text-step--1 font-semibold underline-offset-4 hover:underline',
-                  isCurrent ? 'text-fg' : 'text-fg-muted',
-                )}
-              >
-                {localeMeta[locale].label}
-                {translated === undefined ? (
-                  <span className="sr-only" lang={localeMeta[currentLocale].hreflang}>
-                    {t('missingTranslation')}
-                  </span>
-                ) : null}
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
+      <Menu>
+        <MenuTrigger
+          render={<Button variant="outline" size="sm" className="min-h-11 gap-1.5 px-2.5 tabular-nums" />}
+          aria-label={t('triggerLabel', { language: current.label })}
+        >
+          <LocaleFlag locale={currentLocale} />
+          <span aria-hidden="true">{current.short}</span>
+          <ChevronDownIcon aria-hidden="true" className="size-4 text-fg-muted" />
+        </MenuTrigger>
+        <MenuPopup>
+          <MenuList>
+            {locales.map((locale) => {
+              const meta = localeMeta[locale]
+              const isCurrent = locale === currentLocale
+              let translated: Href | undefined
+              if (pageTranslations) translated = pageTranslations[locale]
+              else if (cmsParent && !isCurrent) translated = cmsParent
+              else translated = route
+              const missing = translated === undefined
+              return (
+                <MenuLinkItem
+                  key={locale}
+                  label={meta.label}
+                  closeOnClick
+                  render={
+                    <Link
+                      href={translated ?? pageFallback}
+                      locale={locale}
+                      hrefLang={meta.hreflang}
+                      lang={meta.hreflang}
+                      aria-current={isCurrent ? 'true' : undefined}
+                    />
+                  }
+                  className={cn(isCurrent && 'bg-muted')}
+                >
+                  <LocaleFlag locale={locale} />
+                  <span>{meta.label}</span>
+                  {missing ? (
+                    <span className="sr-only" lang={localeMeta[currentLocale].hreflang}>
+                      {t('missingTranslation')}
+                    </span>
+                  ) : null}
+                </MenuLinkItem>
+              )
+            })}
+          </MenuList>
+        </MenuPopup>
+      </Menu>
     </nav>
   )
 }

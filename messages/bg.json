@@ -1,6 +1,7 @@
 {
   "LanguageSwitcher": {
     "label": "Език",
+    "triggerLabel": "Текущ език: {language}",
     "missingTranslation": "(тази страница не е преведена, връзката води към най-близката преведена страница)"
   },
   "RichText": {
@@ -89,7 +90,7 @@
     "galleryClose": "Затвори",
     "galleryCounter": "{current} / {total}",
     "ratingStars": "{rating} от 5",
-    "hoursClosed": "Затворено",
+    "hoursClosed": "Почивен ден",
     "hoursSpecial": "Специално работно време",
     "mapTitle": "Карта: {name}",
     "mapLoad": "Зареди картата (Google)",

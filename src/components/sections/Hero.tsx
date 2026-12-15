@@ -83,7 +83,7 @@ export async function HeroSection({
           ))}
         </ul>
       ) : null}
-      {hours}
+      {/* {hours} */}
     </div>
   )
 

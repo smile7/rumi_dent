@@ -5,9 +5,11 @@
 export const formats = {
   date: { day: 'numeric', month: 'long', year: 'numeric' },
   weekdayShort: { weekday: 'short' },
+  weekdayLong: { weekday: 'long' },
   price: { style: 'currency', currency: 'EUR' },
 } as const satisfies {
   date: Intl.DateTimeFormatOptions
   weekdayShort: Intl.DateTimeFormatOptions
+  weekdayLong: Intl.DateTimeFormatOptions
   price: Intl.NumberFormatOptions
 }

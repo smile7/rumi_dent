@@ -82,13 +82,25 @@ export function formatPrice(
   )
 }
 
-function weekdayName(locale: Locale, day: Weekday): string {
+/** `Mo` → "пн" / "Mon", or "Понеделник" / "Monday" when `length` is `long`. */
+export function formatWeekdayName(
+  locale: Locale,
+  day: Weekday,
+  length: 'short' | 'long' = 'short',
+): string {
   // 2024-01-01 was a Monday; build the day from it in UTC so the time zone can't shift it.
   const date = new Date(Date.UTC(2024, 0, 1 + weekdays.indexOf(day)))
-  return new Intl.DateTimeFormat(localeMeta[locale].intl, {
-    ...formats.weekdayShort,
+  const name = new Intl.DateTimeFormat(localeMeta[locale].intl, {
+    ...(length === 'long' ? formats.weekdayLong : formats.weekdayShort),
     timeZone: 'UTC',
   }).format(date)
+  if (length !== 'long') return name
+  // bg-BG long weekdays are often lowercase; titles use sentence case.
+  return name.charAt(0).toLocaleUpperCase(localeMeta[locale].intl) + name.slice(1)
+}
+
+function weekdayName(locale: Locale, day: Weekday): string {
+  return formatWeekdayName(locale, day, 'short')
 }
 
 function displayPhone(compact: string): string {

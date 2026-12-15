@@ -1,6 +1,7 @@
 {
   "LanguageSwitcher": {
     "label": "Language",
+    "triggerLabel": "Current language: {language}",
     "missingTranslation": "(this page isn’t translated; the link goes to the closest translated page)"
   },
   "RichText": {
@@ -89,7 +90,7 @@
     "galleryClose": "Close",
     "galleryCounter": "{current} / {total}",
     "ratingStars": "{rating} out of 5",
-    "hoursClosed": "Closed",
+    "hoursClosed": "Day off",
     "hoursSpecial": "Special opening hours",
     "mapTitle": "Map: {name}",
     "mapLoad": "Load the map (Google)",
