@@ -1,6 +1,7 @@
 {
   "LanguageSwitcher": {
     "label": "Language",
+    "triggerLabel": "Current language: {language}",
     "missingTranslation": "(this page isn’t translated; the link goes to the closest translated page)"
   },
   "RichText": {
@@ -89,7 +90,7 @@
     "galleryClose": "Close",
     "galleryCounter": "{current} / {total}",
     "ratingStars": "{rating} out of 5",
-    "hoursClosed": "Closed",
+    "hoursClosed": "Day off",
     "hoursSpecial": "Special opening hours",
     "mapTitle": "Map: {name}",
     "mapLoad": "Load the map (Google)",
@@ -120,8 +121,12 @@
     "all": "All",
     "children": "For children",
     "adults": "For adults",
-    "faqHeading": "Frequently asked questions",
-    "relatedHeading": "More services"
+    "relatedHeading": "More *services*",
+    "allServices": "All services",
+    "tocHeading": "On this page",
+    "readingTime": "{minutes} min read",
+    "askTitle": "Have a question?",
+    "askText": "Give us a call – we'll walk you through it and find a time that suits you."
   },
   "BookingCta": {
     "heading": "Book an appointment",

@@ -78,6 +78,7 @@ export function MobileNav({ nav, phone, booking }: MobileNavProps) {
           </nav>
         ) : null}
         <SheetFooter>
+          <LanguageSwitcher className="self-end" />
           {booking ? (
             <BookingCTA
               href={booking.href}
@@ -99,7 +100,6 @@ export function MobileNav({ nav, phone, booking }: MobileNavProps) {
               {phone.display}
             </a>
           ) : null}
-          <LanguageSwitcher className="self-center" />
         </SheetFooter>
       </SheetContent>
     </Sheet>

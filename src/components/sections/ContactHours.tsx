@@ -162,7 +162,9 @@ export async function ContactHoursSection({
                     <th scope="row" className="py-3 pe-4 font-semibold">
                       {row.days}
                     </th>
-                    <td className="py-3 text-end text-fg-muted tabular-nums">
+                    <td
+                      className={`py-3 text-end text-fg-muted ${row.time ? 'tabular-nums' : ''}`}
+                    >
                       {row.time ?? t('hoursClosed')}
                       {row.note ? <span className="block text-step--1">{row.note}</span> : null}
                     </td>

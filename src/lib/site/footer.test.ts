@@ -25,19 +25,34 @@ describe('hoursRows', () => {
     { days: ['Sa'], opens: '09:00', closes: '13:00', note: 'by appointment' },
   ]
 
-  it('formats each entry and appends the closed days', () => {
+  it('lists each weekday with a full name', () => {
     expect(hoursRows('en', hours)).toEqual([
-      { days: 'Mon–Fri', time: '09:00–18:00' },
-      { days: 'Sat', time: '09:00–13:00', note: 'by appointment' },
-      { days: 'Sun', time: null },
+      { days: 'Monday', time: '09:00–18:00' },
+      { days: 'Tuesday', time: '09:00–18:00' },
+      { days: 'Wednesday', time: '09:00–18:00' },
+      { days: 'Thursday', time: '09:00–18:00' },
+      { days: 'Friday', time: '09:00–18:00' },
+      { days: 'Saturday', time: '09:00–13:00', note: 'by appointment' },
+      { days: 'Sunday', time: null },
     ])
   })
 
-  it('has no closed row when every day is open, and no rows without hours', () => {
+  it('merges split CMS entries onto the same day and has no rows without hours', () => {
+    const split: OpeningHours[] = [
+      { days: ['Mo', 'Tu', 'Th'], opens: '09:00', closes: '18:00' },
+      { days: ['We', 'Fr'], opens: '09:00', closes: '14:00' },
+    ]
+    const rows = hoursRows('bg', split)
+    expect(rows.find((r) => r.days === 'Сряда')?.time).toBe('09:00–14:00')
+    expect(rows.find((r) => r.days === 'Вторник')?.time).toBe('09:00–18:00')
+    expect(hoursRows('bg', [])).toEqual([])
+  })
+
+  it('shows every day when one spec covers the week', () => {
     const everyDay: OpeningHours[] = [
       { days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '08:00', closes: '00:00' },
     ]
-    expect(hoursRows('bg', everyDay)).toHaveLength(1)
-    expect(hoursRows('bg', [])).toEqual([])
+    expect(hoursRows('bg', everyDay)).toHaveLength(7)
+    expect(hoursRows('bg', everyDay)[0]?.time).toBe('08:00–24:00')
   })
 })

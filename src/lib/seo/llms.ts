@@ -1,6 +1,6 @@
 import { localeMeta, locales, type Locale } from '@/config/i18n'
 import type { SiteSettings } from '@/lib/content/types'
-import { formatTimeRange, formatWeekdayRange } from '@/lib/i18n/format'
+import { hoursRows } from '@/lib/site/footer'
 
 export type LlmsLink = { title: string; url: string; description?: string }
 
@@ -28,10 +28,9 @@ function facts(settings: SiteSettings, locale: Locale): string {
   const { address } = settings
   const street = [address.street, [address.postalCode, address.city].filter(Boolean).join(' ')]
   const phone = settings.phones.find((p) => p.key === 'primary') ?? settings.phones[0]
-  const hours = settings.openingHours
-    .map(
-      (row) => `${formatWeekdayRange(locale, row.days)} ${formatTimeRange(row.opens, row.closes)}`,
-    )
+  const hours = hoursRows(locale, settings.openingHours)
+    .filter((row) => row.time)
+    .map((row) => `${row.days} ${row.time}`)
     .join('; ')
   return [
     `Address: ${street.filter(Boolean).join(', ')}`,

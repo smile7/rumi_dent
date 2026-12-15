@@ -12,7 +12,7 @@ import { fixtureSite } from './__fixtures__/site'
 import { HeroSection } from './Hero'
 
 describe('HeroSection', () => {
-  it('renders the h1 with its *accent* word, the lead action and the opening hours', async () => {
+  it('renders the h1 with its *accent* word, the lead action', async () => {
     const ui = await HeroSection({
       section: heroSplitBg,
       index: 0,
@@ -25,7 +25,6 @@ describe('HeroSection', () => {
     const heading = screen.getByRole('heading', { level: 1, name: 'Усмивки без страх' })
     expect(heading.querySelector('em')).toHaveTextContent('без')
     expect(screen.getByRole('link', { name: /Book/ })).toBeInTheDocument()
-    expect(screen.getByText('hoursLabel')).toBeInTheDocument()
   })
 
   it('shows trust items only when the editor adds them', async () => {

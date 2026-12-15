@@ -1,70 +1,21 @@
-import { getTranslations } from 'next-intl/server'
-
 import { Mascot } from '@/components/brand/Mascot'
+import { RotatingSeal } from '@/components/brand/RotatingSeal'
 import { ContentIcon } from '@/components/primitives/ContentIcon'
 import { ContentImage } from '@/components/primitives/ContentImage'
 import { emphasize } from '@/components/primitives/Emphasis'
 import { Heading } from '@/components/primitives/Heading'
-import type { Locale } from '@/config/i18n'
 import type { HeroSection as HeroModel } from '@/lib/content'
-import { hoursRows } from '@/lib/site/footer'
-import { cn } from '@/lib/utils'
 
 import { SectionCtas } from './SectionCtas'
 import { SectionShell, sectionTitleId } from './SectionShell'
 import { sectionHeadingLevel } from './helpers'
-import type { SectionComponentProps, SectionSiteContext } from './types'
-
-/** Circular, slowly turning seal: brand · city · tagline, repeated around a circle. */
-function RotatingSeal({ text, className }: { text: string; className?: string }) {
-  return (
-    <div aria-hidden="true" className={cn('grid place-items-center', className)}>
-      <svg viewBox="0 0 200 200" className="animate-spin-slow col-start-1 row-start-1 size-full">
-        <defs>
-          <path id="hero-seal-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-        </defs>
-        <circle cx="100" cy="100" r="99" className="fill-neutral-0" />
-        <text className="fill-ink-900 font-body text-[15px] font-bold tracking-[0.32em] uppercase">
-          <textPath href="#hero-seal-path" textLength="485">
-            {text}
-          </textPath>
-        </text>
-      </svg>
-      <span className="col-start-1 row-start-1 grid size-[38%] place-items-center rounded-pill bg-accent">
-        <svg viewBox="0 0 24 24" className="size-1/2 fill-none stroke-accent-fg" strokeWidth={1.6}>
-          <path d="M7 3.5c-2.2 0-3.5 1.9-3.5 4.4 0 2.8 1.1 4.6 1.7 7.4.5 2.4.9 5.2 2.4 5.2 1.6 0 1.6-3.4 2.4-5.2.4-.9 1.1-.9 1.5 0 .8 1.8.8 5.2 2.4 5.2 1.5 0 1.9-2.8 2.4-5.2.6-2.8 1.7-4.6 1.7-7.4 0-2.5-1.3-4.4-3.5-4.4-1.9 0-2.8 1-5 1s-3.1-1-5-1Z" />
-        </svg>
-      </span>
-    </div>
-  )
-}
-
-/** Opening hours, compact: one line per group of days. */
-async function HoursNote({ site, locale }: { site: SectionSiteContext; locale: Locale }) {
-  const t = await getTranslations('Sections')
-  const rows = hoursRows(locale, site.openingHours).filter((row) => row.time)
-  if (rows.length === 0) return null
-  return (
-    <div className="hidden items-start gap-4 border-t border-border pt-6 text-step--1 sm:flex">
-      <span className="eyebrow mt-0.5 shrink-0">{t('hoursLabel')}</span>
-      <dl className="grid gap-1">
-        {rows.map((row) => (
-          <div key={row.days} className="flex flex-wrap gap-x-3">
-            <dt className="font-semibold">{row.days}</dt>
-            <dd className="text-fg-muted tabular-nums">{row.time}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  )
-}
+import type { SectionComponentProps } from './types'
 
 export async function HeroSection({
   section: raw,
   index,
   sections,
   site,
-  locale,
   imagePriority,
 }: SectionComponentProps) {
   const section = raw as HeroModel
@@ -78,7 +29,6 @@ export async function HeroSection({
 
   // Awaited here (not `<Async />` in JSX) so the hero also renders in plain React tests.
   const ctas = await SectionCtas({ ctas: section.ctas, site })
-  const hours = await HoursNote({ site, locale })
 
   const copy = (
     <div className="relative z-10 flex flex-col gap-6 sm:gap-8">
@@ -107,7 +57,7 @@ export async function HeroSection({
           ))}
         </ul>
       ) : null}
-      {hours}
+      {/* {hours} */}
     </div>
   )
 
