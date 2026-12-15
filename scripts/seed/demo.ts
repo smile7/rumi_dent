@@ -929,7 +929,7 @@ export function demoDocuments(images: SeedImages) {
       postalCode: '7004',
       countryCode: 'BG',
     },
-    geo: { _type: 'geo', lat: 43.8411, lng: 25.9772 },
+    geo: { _type: 'geo', lat: 43.85624, lng: 25.9697 },
     phones: keyed(
       [
         {

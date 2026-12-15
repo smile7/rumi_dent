@@ -8,8 +8,8 @@ export const routing = defineRouting({
   locales,
   defaultLocale,
   localePrefix: 'always',
-  // Only affects `/` and unprefixed paths. Sets the NEXT_LOCALE cookie (strictly necessary).
-  localeDetection: true,
+  // Unprefixed paths (e.g. `/`) always use `defaultLocale`; ignore Accept-Language and NEXT_LOCALE.
+  localeDetection: false,
   // hreflang alternates come from page metadata, which knows when a CMS translation is missing.
   alternateLinks: false,
   pathnames,

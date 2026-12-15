@@ -300,7 +300,7 @@ Consumers: next-intl routing, both Sanity i18n plugins (`supportedLanguages` / `
 6. `pnpm check`, deploy, then check `/de`, the language switcher and the hreflang tags in `<head>`.
 
 ### 7.2 Routing (next-intl)
-- `defineRouting({ locales, defaultLocale, localePrefix: 'always', pathnames })`, plus `localeDetection: true` (only affects `/` and unprefixed paths; it sets the `NEXT_LOCALE` cookie, which is strictly necessary for functionality, so list it in the cookie registry).
+- `defineRouting({ locales, defaultLocale, localePrefix: 'always', pathnames })`, plus `localeDetection: false` (unprefixed paths such as `/` always redirect to `defaultLocale`; browser `Accept-Language` and the `NEXT_LOCALE` cookie are ignored for that choice). next-intl may still set `NEXT_LOCALE` when the user switches language; list it in the cookie registry if present.
 - Localized static pathnames (Latin transliteration for BG, which is better for sharing and SEO tooling):
 
 | Internal | bg | en |
